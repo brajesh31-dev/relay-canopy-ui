@@ -1,0 +1,14 @@
+# Relay Canopy UI
+
+Eight independent original forest weather Web Components.
+
+- [Wind Vane Latch](vane/): Set a bearing; the vane swings by the shorter path and catches the latch.
+- [Canopy Shutter](shutter/): Hold to build air pressure, then release to open the canopy.
+- [Dew Cycle](dew/): Collect morning condensation, pause the cycle, or clear the tray.
+- [Rain Cup](rain/): Tip measured rain into the cup in four drops, then empty the collector.
+- [Mist Limits](mist/): Bound the mist layer between two non-crossing altitude sliders.
+- [Lookout Lens](lens/): Choose one of three views: crown, midstory, or forest floor.
+- [Sensor Relay](relay/): Select independent wind, rain, and dew paths in the relay board.
+- [Gust Gauge](gust/): Set a gust velocity, then watch the sprung reed settle against the scale.
+- [API contract](docs/API.md)
+- [Release phases](PHASES.md)
