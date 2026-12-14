@@ -1,0 +1,40 @@
+{
+  "name": "@brajesh31-dev/relay-canopy-ui",
+  "version": "1.0.0",
+  "description": "Original forest meteorology Web Components.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": {
+    ".": "./relay-canopy-ui.js",
+    "./vane": "./vane/vane.js",
+    "./shutter": "./shutter/shutter.js",
+    "./dew": "./dew/dew.js",
+    "./rain": "./rain/rain.js",
+    "./mist": "./mist/mist.js",
+    "./lens": "./lens/lens.js",
+    "./relay": "./relay/relay.js",
+    "./gust": "./gust/gust.js"
+  },
+  "files": [
+    "relay-canopy-ui.js",
+    "vane/vane.js",
+    "shutter/shutter.js",
+    "dew/dew.js",
+    "rain/rain.js",
+    "mist/mist.js",
+    "lens/lens.js",
+    "relay/relay.js",
+    "gust/gust.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/relay-canopy-ui.git"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  }
+}
