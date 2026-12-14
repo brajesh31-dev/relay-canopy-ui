@@ -72,7 +72,7 @@ class CanopyControl extends HTMLElement{
     this.#model=model;
     const v=this.#value,visual=this.#valueTime,reduced=this.#reduced.matches;
     const q=n=>this.#graphic.querySelector(n),sty=n=>q(n).style;
-    const t=visual;const wet=between(t,0,48);sty('.fog').opacity=String(wet*(1-between(t,63,95)));for(let i=0;i<3;i++){const n=between(t,14+i*8,89+i*3);const b=sty('.bead'+i);b.opacity=String(Math.sin(Math.PI*n)**2);b.transform=reduced?'':('translateY('+(n*n*(112-i*12))+'px)');}sty('.pool').opacity=String(between(t,44,100));sty('.flash').opacity=String(reduced?0:pulse(t,60,83));
+    const t=visual;const wet=between(t,0,48);sty('.fog').opacity=String(wet*(1-between(t,63,95)));for(let i=0;i<3;i++){const n=between(t,14+i*8,89+i*3);const b=sty('.bead'+i);b.opacity=String(pulse(n,0,1));b.transform=reduced?'':('translateY('+(n*n*(112-i*12))+'px)');}sty('.pool').opacity=String(between(t,44,100));sty('.flash').opacity=String(reduced?0:pulse(t,60,83));
   }
   #snap(){
     this.#draw({});
