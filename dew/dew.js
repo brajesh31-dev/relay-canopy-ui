@@ -54,6 +54,7 @@ class CanopyControl extends HTMLElement{
   #set(raw,emit){
     const previous=this.#value;
     this.#value=toNum(raw,previous,100);
+    this.#valueTime=this.#value;
     this.#render();
     if(previous===this.#value){
       this.#valueTime=this.#value;this.#draw({});return;
