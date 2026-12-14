@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/relay-canopy-ui-dew",
+  "version": "1.0.0",
+  "description": "Collect morning condensation, pause the cycle, or clear the tray.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": "./dew.js",
+  "files": [
+    "dew.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/relay-canopy-ui.git",
+    "directory": "dew"
+  }
+}
