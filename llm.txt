@@ -1,0 +1,3 @@
+# Relay Canopy UI
+
+See [llms.txt](llms.txt) for the full integration index.
