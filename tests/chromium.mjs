@@ -51,19 +51,63 @@ try{
  await cdp("Emulation.setDeviceMetricsOverride",{width:1280,height:960,deviceScaleFactor:1,mobile:false});
  await go("/","canopy-vane");
  assert.equal(await expr("document.querySelectorAll('main>section').length"),8);
- await deep("vane","e.value=350");
- for(let i=0;i<34;i++){if((await state("vane",".needle","transform")).includes("-0.173648"))break;await sleep(27)}
- await deep("vane","e.value=5");
- await sleep(160);
- const shortTravel=await deep("vane","const m=new DOMMatrix(getComputedStyle(q('.needle')).transform);return Math.round(Math.atan2(m.b,m.a)*180/Math.PI)");
- assert.ok(shortTravel>-17&&shortTravel<16,"vane crosses north instead of sweeping a full circle: "+shortTravel);
- const quiet=await awaitPeak("vane",".impact",690);
- await deep("vane","e.value=190");await sleep(480);
- assert.ok(await op("vane",".impact")>.55,"long swings catch against the latch visibly");
- await snapshot("01-vane-desktop-latch","canopy-vane");
- await sleep(360);
- assert.ok(quiet<.2,"nearby bearings make a quieter latch");
- assert.equal(await op("vane",".impact"),0);
+ // Chromium can skip most of the first animation after a cold start.
+ // Drive just these vane frames on a controlled clock, and sample the
+ // real computed SVG matrices and latch opacity at each rendered pose.
+ const vane=await deep("vane",`
+  const raf=window.requestAnimationFrame, caf=window.cancelAnimationFrame;
+  const originalNow=Object.getOwnPropertyDescriptor(performance,"now");
+  let now=performance.now(),id=0;
+  const jobs=new Map(),needle=q(".needle"),ring=q(".impact");
+  const read=()=>{
+   const css=getComputedStyle(needle).transform;
+   if(!css.startsWith("matrix("))throw Error("missing vane SVG transform: "+css);
+   const m=new DOMMatrixReadOnly(css);
+   const angle=Math.atan2(m.m12,m.m11)*180/Math.PI;
+   if(!Number.isFinite(angle))throw Error("invalid vane matrix: "+css);
+   return {angle,impact:Number(getComputedStyle(ring).opacity)};
+  };
+  const move=target=>{
+   e.value=target;
+   const frames=[];
+   for(let i=0;i<55&&jobs.size;i++){
+    now+=16;
+    const active=[...jobs.values()];jobs.clear();active.forEach(fn=>fn(now));
+    frames.push(read());
+   }
+   if(jobs.size||frames.length<15)throw Error("vane did not schedule and settle its intermediate frames");
+   return frames;
+  };
+  try{
+   window.requestAnimationFrame=fn=>{jobs.set(++id,fn);return id};
+   window.cancelAnimationFrame=i=>jobs.delete(i);
+   Object.defineProperty(performance,"now",{value:()=>now,configurable:true});
+   const initial=move(350),crossed=move(5),long=move(190);
+   return {ready:initial.at(-1).angle,crossed,long};
+  }finally{
+   window.requestAnimationFrame=raf;window.cancelAnimationFrame=caf;
+   if(originalNow)Object.defineProperty(performance,"now",originalNow);
+   else delete performance.now;
+  }
+ `);
+ assert.ok(Math.abs(vane.ready+10)<.02,"first bearing should settle at 350°");
+ const path=vane.crossed.map(frame=>frame.angle);
+ assert.ok(path.every(angle=>angle>=-11&&angle<=10),"vane crossed the long way: "+JSON.stringify(path));
+ assert.ok(path.some(angle=>angle>-9&&angle<4),"no computed intermediate across north");
+ assert.ok(Math.abs(path.at(-1)-5)<.02,"vane settles at 5° after crossing north");
+ const quiet=Math.max(...vane.crossed.map(frame=>frame.impact));
+ const loud=Math.max(...vane.long.map(frame=>frame.impact));
+ assert.ok(quiet<.2&&loud>.55&&loud>quiet+.4,"latch impact must scale with swing length");
+ assert.equal(vane.long.at(-1).impact,0);
+ if(evidence){
+  await deep("vane","e.value=5");
+  await sleep(805);
+  await deep("vane","e.value=190");
+  for(let i=0;i<40;i++){
+   if(await op("vane",".impact")>.52){await snapshot("01-vane-desktop-latch","canopy-vane");break}
+   await sleep(26);
+  }
+ }
  await go("/shutter/","canopy-shutter");
  await deep("shutter","window.points=[];e.addEventListener('canopy-value-change',x=>points.push(x.detail.value));q('#a').focus()");
  await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
