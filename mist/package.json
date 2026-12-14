@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/relay-canopy-ui-mist",
+  "version": "1.0.0",
+  "description": "Bound the mist layer between two non-crossing altitude sliders.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": "./mist.js",
+  "files": [
+    "mist.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/relay-canopy-ui.git",
+    "directory": "mist"
+  }
+}
