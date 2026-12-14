@@ -100,7 +100,7 @@ class CanopyControl extends HTMLElement{
     const pulseCharge=now=>{if(this.#prime!==at)return;const charge=between(now-at,0,520);this.#draw({...this.#model,charge});if(charge<1)requestAnimationFrame(pulseCharge)};
     requestAnimationFrame(pulseCharge);
   }
-  #arm(){if(!Number.isFinite(this.#prime))return;const start=this.#prime;this.#strength=.46+.54*between(performance.now()-start,0,520);this.#ready=performance.now();this.#prime=NaN;queueMicrotask(()=>{if(this.#value===0&&this.#ready!==-Infinity)this.#draw({...this.#model,charge:0})});}
+  #arm(){if(!Number.isFinite(this.#prime))return;const start=this.#prime;this.#strength=.46+.54*between(performance.now()-start,0,520);this.#ready=performance.now();this.#prime=NaN;const ready=this.#ready;setTimeout(()=>{if(this.#ready===ready&&!this.#value){this.#ready=-Infinity;this.#draw({...this.#model,charge:0})}},255);}
   #abort(){if(!Number.isFinite(this.#prime))return;const charge=this.#model.charge??0;this.#prime=NaN;this.#ready=-Infinity;if(!this.#motion)this.#animate(205,ms=>({...this.#model,charge:charge*(1-between(ms,0,205))}),()=>({open:this.#value,charge:0,burst:0}));}
 }
 if(!customElements.get('canopy-shutter'))customElements.define('canopy-shutter',CanopyControl);
