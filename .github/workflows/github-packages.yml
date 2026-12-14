@@ -1,0 +1,82 @@
+name: Publish scoped GitHub Packages
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing published vMAJOR.MINOR.PATCH tag
+        required: true
+permissions:
+  actions: read
+  contents: read
+  packages: write
+concurrency:
+  group: relay-canopy-packages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Verify release state and queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release view "$TAG" --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease) | not' | grep -qx true
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" | jq -e 'flatten | length == 0'
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" | jq -e 'flatten | length == 0'
+          SHA="$(git rev-parse HEAD)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$SHA&branch=main&event=push&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
+          for d in . vane shutter dew rain mist lens relay gust; do
+            [[ "v$(node -p "require('./$d/package.json').version")" == "$TAG" ]]
+          done
+          npm test
+      - name: Publish only missing versions and verify registry
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          REGISTRY: https://npm.pkg.github.com
+        run: |
+          for d in . vane shutter dew rain mist lens relay gust; do
+            (
+              cd "$d"
+              pkg="$(node -p "require('./package.json').name")@${TAG#v}"
+              local_integrity="$(npm pack --json --dry-run | jq -er '.[0].integrity')"
+              error="$(mktemp)"
+              if ! registry_integrity="$(npm view "$pkg" dist.integrity --registry "$REGISTRY" 2>"$error")"; then
+                grep -q 'E404' "$error" || { cat "$error"; exit 1; }
+                npm publish --registry "$REGISTRY"
+                registry_integrity="$(npm view "$pkg" dist.integrity --registry "$REGISTRY")"
+              fi
+              rm -f "$error"
+              [[ "$registry_integrity" == "$local_integrity" ]]
+              audit_dir="$(mktemp -d)"
+              npm pack "$pkg" --pack-destination "$audit_dir" --registry "$REGISTRY" --json > "$audit_dir/packed.json"
+              downloaded="$(jq -er '.[0].filename' "$audit_dir/packed.json")"
+              mkdir "$audit_dir/consumer"
+              (
+                cd "$audit_dir/consumer"
+                npm install --offline --ignore-scripts --no-audit --no-fund --no-save "$audit_dir/$downloaded"
+                check="$d" pkg_name="${pkg%@*}" node --input-type=module -e '
+                  import assert from "node:assert/strict";
+                  const tags = [];
+                  globalThis.HTMLElement = class {};
+                  globalThis.customElements = { get: (x) => tags.includes(x), define: (x) => tags.push(x) };
+                  await import(process.env.pkg_name);
+                  const expected = process.env.check === "." ? ["vane", "shutter", "dew", "rain", "mist", "lens", "relay", "gust"] : [process.env.check];
+                  assert.deepEqual(tags, expected.map((x) => "canopy-" + x));
+                '
+              )
+              rm -rf "$audit_dir"
+            )
+          done
