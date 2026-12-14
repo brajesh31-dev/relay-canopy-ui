@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1230 425" role="img" aria-labelledby="title desc">
+<title id="title">Relay Canopy UI, forest meteorology field station</title><desc id="desc">A warmly lit wind vane and archival field labels sit above silhouettes of fir trees and a wet ridge.</desc>
+<defs>
+ <linearGradient id="night" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#132925"/><stop offset=".53" stop-color="#2e4538"/><stop offset="1" stop-color="#4e6142"/></linearGradient>
+ <linearGradient id="brass" x1="0" x2="1"><stop stop-color="#6b5435"/><stop offset=".42" stop-color="#f2cf7d"/><stop offset=".61" stop-color="#c4a664"/><stop offset="1" stop-color="#715f43"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1e372f"/><stop offset=".46" stop-color="#709779"/><stop offset=".55" stop-color="#435f54"/><stop offset="1" stop-color="#b9bc91"/></linearGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#456754"/><stop offset="1" stop-color="#223c34"/></linearGradient>
+ <radialGradient id="rain"><stop stop-color="#e6d795" stop-opacity=".48"/><stop offset="1" stop-color="#d6d39a" stop-opacity="0"/></radialGradient>
+ <pattern id="ledger" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M0 .5h19m-18.5 0v19" stroke="#e6ebbf" stroke-opacity=".13"/></pattern>
+ <path id="fir" d="M0-87L12-51H6l15 26H12L32 0H-32l20-25h-9l15-26h-6z"/>
+ </defs>
+<rect x="1" y="1" width="1228" height="423" rx="23" fill="url(#night)" stroke="#829276" stroke-width="2"/>
+<path d="M21 92V22h102m984 0h102v70m0 238v72h-102m-984 0H21v-72" fill="none" stroke="#d0b779" stroke-width="2"/>
+<rect x="32" y="36" width="1165" height="354" rx="12" fill="url(#ledger)" stroke="#a6b28a" stroke-opacity=".51"/>
+<ellipse cx="920" cy="148" rx="240" ry="165" fill="url(#rain)"/>
+<path d="M33 298l94-76 58 51 87-96 80 68 91-68 151 87 104-145 91 75 69-100 75 79 49-18 75 94 40-29 99 57v112H33z" fill="url(#ridge)" opacity=".62"/>
+<path d="M33 348l74-25 45 19 70-50 59 31 135-34 81 49 112-81 99 69 57-41 81 39 59-25 54 26 134-48 102 66v46H33z" fill="#15332a" opacity=".84"/>
+<g fill="#152d24" opacity=".7"><use href="#fir" transform="translate(616 347) scale(.8)"/><use href="#fir" transform="translate(669 351) scale(1.1)"/><use href="#fir" transform="translate(717 354) scale(.6)"/><use href="#fir" transform="translate(765 344) scale(.8)"/><use href="#fir" transform="translate(826 367) scale(1.16)"/><use href="#fir" transform="translate(882 346) scale(.8)"/><use href="#fir" transform="translate(954 353) scale(1.4)"/><use href="#fir" transform="translate(996 366) scale(.8)"/><use href="#fir" transform="translate(1068 352) scale(1.12)"/><use href="#fir" transform="translate(1150 358) scale(.8)"/></g>
+<path d="M664 89h466m-466 20h466m-466 171h466m-466 21h466" stroke="#cce2b4" stroke-opacity=".39" stroke-dasharray="1 7"/>
+<circle cx="896" cy="199" r="130" fill="#21382d" stroke="url(#brass)" stroke-width="7"/><circle cx="896" cy="199" r="115" fill="url(#glass)" stroke="#31493f" stroke-width="3"/>
+<circle cx="896" cy="199" r="99" fill="none" stroke="#e4e6b7" stroke-width="7" stroke-dasharray="2 9" opacity=".73"/>
+<path d="M896 115v167m-84-83h167" stroke="#e8f1cf" opacity=".42"/>
+<g fill="#f6ecc5" font-family="monospace" font-size="16"><text x="890" y="120">N</text><text x="968" y="204">E</text><text x="891" y="284">S</text><text x="811" y="204">W</text></g>
+<g transform="rotate(43 896 199)"><path d="M896 116l22 69-22 16-22-16z" fill="url(#brass)" stroke="#4d5131"/><path d="M896 282l-16-64 16-17 16 17z" fill="#a0b49b" stroke="#455f4e"/><path d="M896 122v64" stroke="#f7de9a" opacity=".79"/><circle cx="896" cy="199" r="12" fill="url(#brass)" stroke="#243b31" stroke-width="2"/></g>
+<path d="M799 227l128-124 21 8-140 129z" fill="#f0fcdc" opacity=".11"/>
+<path d="M61 69h492l72 72v196H61z" fill="#24382d" fill-opacity=".92" stroke="#99ad88" stroke-width="2"/>
+<path d="M552 68v73h73" fill="#b4bb8a" opacity=".34"/>
+<text x="84" y="109" fill="#e9dcad" font-family="monospace" font-size="18" letter-spacing="4">FIELD LOG 04 / UNDERSTORY</text>
+<text x="81" y="185" fill="#f3f5dd" font-family="Georgia, serif" font-size="81" letter-spacing="-2">Relay Canopy</text>
+<text x="84" y="224" fill="#ccd9ba" font-family="system-ui, sans-serif" font-size="21">Forest meteorology instruments in motion</text>
+<path d="M84 247h481" stroke="#9aad89" opacity=".64"/>
+<text x="84" y="280" fill="#f0d89c" font-family="monospace" font-size="16" letter-spacing="2">08 STANDALONE CONTROLS</text>
+<text x="84" y="309" fill="#dce8cd" font-family="system-ui, sans-serif" font-size="16">Original work by Brajesh Kumar</text>
+</svg>
