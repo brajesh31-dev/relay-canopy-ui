@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/relay-canopy-ui-relay",
+  "version": "1.0.0",
+  "description": "Select independent wind, rain, and dew paths in the relay board.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": "./relay.js",
+  "files": [
+    "relay.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/relay-canopy-ui.git",
+    "directory": "relay"
+  }
+}
